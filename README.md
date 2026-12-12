@@ -54,15 +54,11 @@ Die Anzeige spricht Deutsch oder Englisch, je nach Sprache deines Spiels. Schrif
 
 ## Screenshots
 
-![Die Leiste im Design „Klassik“](screenshots/mod-publication/classic-theme_compact.png)
-
-![Die Card im Design „Klassik“, aufgeklappt](screenshots/mod-publication/classic-theme_expanded.png)
-
-![Die Leiste im Design „Modern“](screenshots/mod-publication/modern-theme_compact.png)
-
-![Die Card im Design „Modern“, aufgeklappt](screenshots/mod-publication/modern-theme_expanded.png)
-
-![Die Einstellungen hinter dem Zahnrad](screenshots/mod-publication/settings.png)
+| Klassik | Modern |
+|:---:|:---:|
+| **Leiste**<br>![Die Leiste im Design „Klassik“](screenshots/mod-publication/classic-theme_compact.png) | **Leiste**<br>![Die Leiste im Design „Modern“](screenshots/mod-publication/modern-theme_compact.png) |
+| **Card, aufgeklappt**<br>![Die Card im Design „Klassik“, aufgeklappt](screenshots/mod-publication/classic-theme_expanded.png) | **Card, aufgeklappt**<br>![Die Card im Design „Modern“, aufgeklappt](screenshots/mod-publication/modern-theme_expanded.png) |
+| **Einstellungen**<br>![Die Einstellungen im Design „Klassik“](screenshots/mod-publication/classic-theme_settings.png) | **Einstellungen**<br>![Die Einstellungen im Design „Modern“](screenshots/mod-publication/modern-theme_settings.png) |
 
 </details>
 
@@ -118,15 +114,11 @@ The display speaks English or German, depending on your game's language. Font of
 
 ## Screenshots
 
-![The strip in the theme "Classic"](screenshots/mod-publication/classic-theme_compact.png)
-
-![The card in the theme "Classic", open](screenshots/mod-publication/classic-theme_expanded.png)
-
-![The strip in the theme "Modern"](screenshots/mod-publication/modern-theme_compact.png)
-
-![The card in the theme "Modern", open](screenshots/mod-publication/modern-theme_expanded.png)
-
-![The settings behind the gear](screenshots/mod-publication/settings.png)
+| Classic | Modern |
+|:---:|:---:|
+| **Strip**<br>![The strip in the theme "Classic"](screenshots/mod-publication/classic-theme_compact.png) | **Strip**<br>![The strip in the theme "Modern"](screenshots/mod-publication/modern-theme_compact.png) |
+| **Card, open**<br>![The card in the theme "Classic", open](screenshots/mod-publication/classic-theme_expanded.png) | **Card, open**<br>![The card in the theme "Modern", open](screenshots/mod-publication/modern-theme_expanded.png) |
+| **Settings**<br>![The settings in the theme "Classic"](screenshots/mod-publication/classic-theme_settings.png) | **Settings**<br>![The settings in the theme "Modern"](screenshots/mod-publication/modern-theme_settings.png) |
 
 </details>
 
@@ -182,14 +174,10 @@ The display speaks English or German, depending on your game's language. Font of
 
 ## Скриншоты
 
-![Полоска в теме «Классика»](screenshots/mod-publication/classic-theme_compact.png)
-
-![Карточка в теме «Классика», развёрнута](screenshots/mod-publication/classic-theme_expanded.png)
-
-![Полоска в теме «Модерн»](screenshots/mod-publication/modern-theme_compact.png)
-
-![Карточка в теме «Модерн», развёрнута](screenshots/mod-publication/modern-theme_expanded.png)
-
-![Настройки за шестерёнкой](screenshots/mod-publication/settings.png)
+| Классика | Модерн |
+|:---:|:---:|
+| **Полоска**<br>![Полоска в теме «Классика»](screenshots/mod-publication/classic-theme_compact.png) | **Полоска**<br>![Полоска в теме «Модерн»](screenshots/mod-publication/modern-theme_compact.png) |
+| **Карточка, развёрнута**<br>![Карточка в теме «Классика», развёрнута](screenshots/mod-publication/classic-theme_expanded.png) | **Карточка, развёрнута**<br>![Карточка в теме «Модерн», развёрнута](screenshots/mod-publication/modern-theme_expanded.png) |
+| **Настройки**<br>![Настройки в теме «Классика»](screenshots/mod-publication/classic-theme_settings.png) | **Настройки**<br>![Настройки в теме «Модерн»](screenshots/mod-publication/modern-theme_settings.png) |
 
 </details>
