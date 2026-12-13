@@ -1,6 +1,6 @@
 {
-    // The first three keys are start values: what is set in the game (the dragged place, the
-    // settings behind the wheel) is kept in display.json and takes precedence.
+    // The first three keys and historySize are start values: what is set in the game (the dragged
+    // place, the settings behind the wheel) is kept in display.json and takes precedence.
     // Top left corner of the garage display as [x, y], shares of the screen's width and height
     // from 0.0 to 1.0.
     "garagePosition": [0.27, 0.4],
@@ -11,7 +11,8 @@
     // Counted battles with the fitted gun before there is a suggestion, 2 to 200. Each further
     // battle refines it.
     "minBattles": 2,
-    // Battles kept per vehicle, minBattles to 500. The oldest drops out.
+    // Battles kept per vehicle, minBattles to 600. The oldest drops out. A start value: the
+    // settings offer 50, 100, 300 and 600.
     "historySize": 100,
     // true: after a counted battle the advice comes as a message by itself, from 20 battles on,
     // if it differs from the loadout by 3 shells or more in one kind and is not the one shown last.

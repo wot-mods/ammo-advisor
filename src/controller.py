@@ -14,6 +14,7 @@ class Controller(object):
         self.garage = False
         self.active = False
         self.vehicle = None
+        self.gun = None
         # Per kind: [loaded, fired, amount seen last].
         self.shells = {}
         self.unlimited = set()
@@ -219,7 +220,8 @@ class Controller(object):
 
     def advise(self, item, shells):
         entry = self.history['vehicles'].get('%d' % item.intCD, {})
-        return (entry,) + advise(entry.get('battles', []),
+        fitted = item.descriptor.gun.compactDescr
+        return (entry,) + advise([rows for gun, rows in entry.get('battles', []) if gun == fitted],
                                  [(shell.intCD, shell.count) for shell in shells],
                                  item.ammoMaxSize, self.cfg['minBattles'],
                                  self.cfg['historySize'])
@@ -246,7 +248,8 @@ class Controller(object):
             self.panel.hide()
         else:
             self.panel.show(dict(scene, theme=self.cfg['theme'],
-                                 transparency=self.cfg['transparency']), self.cfg['garagePosition'])
+                                 transparency=self.cfg['transparency'],
+                                 historySize=self.cfg['historySize']), self.cfg['garagePosition'])
 
     def moved(self, place):
         self.cfg['garagePosition'] = [round(place[0], 4), round(place[1], 4)]
@@ -257,18 +260,24 @@ class Controller(object):
     def chosen(self, key, value):
         key = str(key)
         if key == 'reset':
-            self.cfg, self.kept, self.panel.open = dict(self.defaults), set(), False
-        elif key in ('theme', 'transparency'):
+            # historySize stays: a reset of the display must not cost counted battles.
+            self.cfg = dict(self.defaults, historySize=self.cfg['historySize'])
+            self.kept &= set(['historySize'])
+            self.panel.open = False
+        elif key in ('theme', 'transparency', 'historySize'):
             cfg = dict(self.cfg)
             # Scaleform may pass the values as text.
             cfg[key] = str(value) if key == 'theme' else int(float(value))
+            if key == 'historySize':
+                cfg[key] = max(cfg[key], cfg['minBattles'])
             self.cfg = _validate_config(cfg)
             self.kept.add(key)
         else:
             raise ValueError(key)
         save_saved(self.cfg, self.kept)
         _log('info', 'Setting chosen: %s %r' % (key, value))
-        self.show(self.scene)
+        # Not show(self.scene): historySize changes sample and suggestion.
+        self.refresh()
 
     def show_hint(self, counted):
         try:
@@ -312,6 +321,10 @@ class Controller(object):
                 return
             provider = dependency.instance(IBattleSessionProvider)
             self.vehicle = provider.getArenaDP().getVehicleInfo().vehicleType.compactDescr
+            self.gun = player.vehicleTypeDescriptor.gun.compactDescr
+            if type(self.gun) not in _INTS or self.gun <= 0:
+                # In the file any other value would get that file put aside at the next start.
+                raise ValueError('gun %r' % (self.gun,))
             ammo = provider.shared.ammo
             for event, listener in ((ammo.onShellsAdded, self.on_added),
                                     (ammo.onShellsUpdated, self.on_updated),
@@ -353,11 +366,12 @@ class Controller(object):
             return
         battles = self.history['vehicles'].setdefault(
             '%d' % self.vehicle, {'battles': []})['battles']
-        battles.append(battle)
+        battles.append([self.gun, battle])
         del battles[:-self.cfg['historySize']]
         save_history(self.history)
         self.hint = self.vehicle
-        _log('info', 'Battle counted: vehicle %s, shells %r' % (self.vehicle, battle))
+        _log('info', 'Battle counted: vehicle %s, gun %s, shells %r'
+             % (self.vehicle, self.gun, battle))
 
     def begun(self):
         # Until then no shot is possible: a changed amount is another loadout.

@@ -1,6 +1,6 @@
 <root>
     <id>ammo-advisor</id>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>Ammo Advisor</name>
     <description>Counts the shells fired per battle and suggests an ammo loadout in the garage.</description>
     <wgClientSeries>2.4.2</wgClientSeries>

@@ -28,7 +28,7 @@ Schluss mit geratener Beladung: Der Mod zählt mit, wie viele Granaten jeder Sor
 - Eine kompakte Leiste neben deinem Panzer: je Sorte der Vorschlag, ein Pfeil zeigt dir, ob du mehr oder weniger laden solltest
 - Ein Klick klappt die Card auf: je Sorte Vorschlag, Änderung zu deiner Beladung und der Bedarf je Gefecht (Schnitt, was in 9 von 10 gezählten Gefechten gereicht hätte, wie oft die Sorte leer war)
 - Der Vorschlag ist eine Schätzung aus deinen gezählten Gefechten: Je Sorte hätte er in 9 von 10 davon gereicht, und er füllt alle Plätze. Ist dafür zu wenig Platz, sagt dir die Card das.
-- Ab dem zweiten Gefecht mit deiner Kanone gibt es einen Vorschlag, mit jedem weiteren wird er genauer. Eine andere Kanone am selben Fahrzeug zählt getrennt, außer sie verschießt dieselben Granatensorten: Dann teilen sich beide die gezählten Gefechte.
+- Ab dem zweiten Gefecht mit deiner Kanone gibt es einen Vorschlag, mit jedem weiteren wird er genauer. Eine andere Kanone am selben Fahrzeug zählt getrennt.
 - Ab 20 Gefechten bekommst du nach dem Gefecht eine Meldung, wenn sich ein Wechsel lohnt (3 Granaten oder mehr Unterschied bei einer Sorte). Denselben Vorschlag meldet er nicht zweimal hintereinander.
 - Deine Beladung änderst du selbst: Der Mod kauft nichts und ändert nichts.
 
@@ -36,7 +36,8 @@ Schluss mit geratener Beladung: Der Mod zählt mit, wie viele Granaten jeder Sor
 
 - Transparenz von 0 bis 70 %
 - Design „Klassik“ mit Schriften und Farben des Spiels oder „Modern“
-- Alles zurücksetzen, mit Rückfrage
+- Gefechte je Fahrzeug: 50, 100, 300 oder 600. So viele behält der Mod je Fahrzeug, das älteste fällt heraus.
+- Alles zurücksetzen, mit Rückfrage. Die Zahl der Gefechte je Fahrzeug bleibt dabei.
 
 Der Info-Knopf zeigt dir die Hilfe und den Ordner, in dem deine Daten liegen.
 
@@ -88,7 +89,7 @@ No more guessing your ammo: the mod counts how many shells of each type you real
 - A compact strip next to your tank: the suggestion per shell type, an arrow tells you whether to load more or less
 - A click opens the card: per type the suggestion, the change to your loadout and the demand per battle (average, what would have been enough in 9 out of 10 recorded battles, how often the type ran out)
 - The suggestion is an estimate based on your recorded battles: per type, it would have been enough in 9 out of 10 of them, and it fills every slot. If there isn't enough room for that, the card tells you.
-- You get a suggestion from your second battle with that gun, and every further battle makes it more accurate. Another gun on the same vehicle counts separately, unless it uses the same shell types: then both share one history.
+- You get a suggestion from your second battle with that gun, and every further battle makes it more accurate. Another gun on the same vehicle counts separately.
 - From 20 battles on you get a message after the battle when a change is worth it (3 shells or more difference in one type). The same suggestion never comes twice in a row.
 - You change your loadout yourself: the mod buys nothing and changes nothing.
 
@@ -96,7 +97,8 @@ No more guessing your ammo: the mod counts how many shells of each type you real
 
 - Transparency from 0 to 70 %
 - Theme "Classic" with the game's fonts and colours, or "Modern"
-- Reset all, it asks first
+- Battles per vehicle: 50, 100, 300 or 600. That's how many the mod keeps per vehicle, the oldest one drops out.
+- Reset all, it asks first. The number of battles per vehicle stays.
 
 The info button shows you the help and the folder where your data lives.
 
@@ -148,7 +150,7 @@ The display speaks English or German, depending on your game's language. Font of
 - Компактная полоска рядом с танком: предложение для каждого типа снарядов, стрелка подскажет, брать больше или меньше
 - Щелчок разворачивает карточку: для каждого типа предложение, разница с твоей загрузкой и расход за бой (среднее, сколько хватило бы в 9 из 10 записанных боёв, сколько раз тип заканчивался)
 - Предложение — это оценка по твоим записанным боям: для каждого типа его хватило бы в 9 из 10 этих боёв, и оно заполняет все места. Если места для этого не хватает, карточка тебе об этом скажет.
-- Предложение появляется со второго боя с этим орудием, и с каждым новым боем оно точнее. Другое орудие на той же машине считается отдельно, если только у него не те же типы снарядов: тогда у них общая история.
+- Предложение появляется со второго боя с этим орудием, и с каждым новым боем оно точнее. Другое орудие на той же машине считается отдельно.
 - С 20 боёв после боя приходит сообщение, если менять загрузку стоит (разница от 3 снарядов в одном типе). Одно и то же предложение не приходит дважды подряд.
 - Загрузку меняешь ты сам: мод ничего не покупает и ничего не меняет.
 
@@ -156,7 +158,8 @@ The display speaks English or German, depending on your game's language. Font of
 
 - Прозрачность от 0 до 70 %
 - Тема «Классика» со шрифтами и цветами игры или «Модерн»
-- Сбросить всё, с подтверждением
+- Боёв на машину: 50, 100, 300 или 600. Столько боёв мод хранит для каждой машины, самый старый выпадает.
+- Сбросить всё, с подтверждением. Число боёв на машину при этом остаётся.
 
 Кнопка «i» покажет тебе справку и папку, где лежат твои данные.
 

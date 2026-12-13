@@ -241,11 +241,14 @@ import flash.text.TextFormat;
 			choose("transparency", 10 * Std.int((x - 30) * steps.length / 280));
 		} else if (page == OPTIONS && y >= 118 && y < 150 && x >= 30 && x < 310)
 			choose("theme", x < 170 ? "modern" : "classic");
-		else if (page == OPTIONS && y >= 160 && y < 192 && asked) {
+		else if (page == OPTIONS && y >= 168 && y < 200 && x >= 30 && x < 310) {
+			var sizes:Array<Dynamic> = d.sizes;
+			choose("historySize", sizes[Std.int((x - 26) / 72)]);
+		} else if (page == OPTIONS && y >= 210 && y < 242 && asked) {
 			// The mod answers with the defaults.
 			if (x >= 204 && x < 258)
 				report("aa.set", "reset", true);
-		} else if (page == OPTIONS && y >= 160 && y < 192 && x >= 70 && x < 270)
+		} else if (page == OPTIONS && y >= 210 && y < 242 && x >= 70 && x < 270)
 			asking = true;
 		else if (page == VALUES || y >= heights[page] - 30)
 			view(false, VALUES);
@@ -468,7 +471,7 @@ import flash.text.TextFormat;
 	}
 
 	function options(d:Dynamic):Float {
-		box(16, 50, 308, 156, 8, WHITE, .045, .07);
+		box(16, 50, 308, 206, 8, WHITE, .045, .07);
 		var steps:Array<Dynamic> = d.steps, clear:Float = d.transparency;
 		var step = Std.int(Math.min(Math.round(clear / 10), steps.length - 1));
 		label(d.clearLabel, 30, 72);
@@ -483,18 +486,25 @@ import flash.text.TextFormat;
 			button(shape(), 30 + 144 * i, 120, 136, 28, on);
 			label(themes[i], 98 + 144 * i, 138.5, on ? GOLD : INK, .5);
 		}
-		if (asking) {
-			label(d.resetAsk, 30, 180.5, GOLD, 0, 168);
-			var b = shape();
-			button(b, 206, 162, 50, 28);
-			button(b, 260, 162, 50, 28);
-			label(d.yes, 231, 180.5, RED, .5);
-			label(d.no, 285, 180.5, INK, .5);
-		} else {
-			button(shape(), 70, 162, 200, 28);
-			label(d.reset, 170, 180.5, INK, .5);
+		label(d.sizeLabel, 30, 162);
+		var sizes:Array<Dynamic> = d.sizes;
+		for (i in 0...sizes.length) {
+			var on = sizes[i] == d.historySize;
+			button(shape(), 30 + 72 * i, 170, 64, 28, on);
+			label(Std.string(sizes[i]), 62 + 72 * i, 188.5, on ? GOLD : INK, .5);
 		}
-		return 206;
+		if (asking) {
+			label(d.resetAsk, 30, 230.5, GOLD, 0, 168);
+			var b = shape();
+			button(b, 206, 212, 50, 28);
+			button(b, 260, 212, 50, 28);
+			label(d.yes, 231, 230.5, RED, .5);
+			label(d.no, 285, 230.5, INK, .5);
+		} else {
+			button(shape(), 70, 212, 200, 28);
+			label(d.reset, 170, 230.5, INK, .5);
+		}
+		return 256;
 	}
 
 	function help(d:Dynamic):Float {

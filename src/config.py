@@ -6,7 +6,7 @@ import re
 import sys
 
 # Raise only with the file format: the mod puts files of any other schema aside.
-HISTORY_SCHEMA = 1
+HISTORY_SCHEMA = 2
 HISTORY_MAX_BYTES = 4 * 1024 * 1024
 # int and, in the client's Python 2, long.
 _INTS = (int, type(1 << 64))
@@ -35,7 +35,7 @@ def _validate_config(data):
     clear = data['transparency']
     if type(clear) not in (int, float) or not 0 <= clear <= 70:
         raise ValueError('transparency')
-    for name, low, high in (('minBattles', 2, 200), ('historySize', data['minBattles'], 500)):
+    for name, low, high in (('minBattles', 2, 200), ('historySize', data['minBattles'], 600)):
         if type(data[name]) is not int or not low <= data[name] <= high:
             raise ValueError(name)
     if type(data['autoHint']) is not bool:
@@ -81,7 +81,7 @@ def load_config():
     return defaults
 
 
-SAVED_KEYS = ('garagePosition', 'theme', 'transparency')
+SAVED_KEYS = ('garagePosition', 'theme', 'transparency', 'historySize')
 
 
 def load_saved(cfg):
@@ -92,6 +92,9 @@ def load_saved(cfg):
         keys = set(key for key in SAVED_KEYS if key in saved)
         for key in keys:
             data[key] = saved[key]
+        if type(data['historySize']) is int and data['historySize'] < data['minBattles']:
+            # A config changed since must not void everything saved.
+            data['historySize'] = data['minBattles']
         return _validate_config(data), keys
     except (IOError, OSError) as exc:
         if exc.errno != 2:
@@ -121,14 +124,16 @@ def _counts(rows, width):
 
 
 def _check_history(data):
-    # {"schema": 1, "vehicles": {"<vehicle>": {"battles": [[[kind, loaded, fired], ...], ...],
-    # "shown": [[kind, suggestion], ...]}}}
+    # {"schema": 2, "vehicles": {"<vehicle>": {"battles": [[gun, [[kind, loaded, fired], ...]],
+    # ...], "shown": [[kind, suggestion], ...]}}}
     if (not isinstance(data, dict) or data.get('schema') != HISTORY_SCHEMA
             or not isinstance(data.get('vehicles'), dict)):
         raise ValueError('schema or vehicles')
     for vehicle, entry in data['vehicles'].items():
         if (not isinstance(entry, dict) or not isinstance(entry.get('battles'), list)
-                or not all(_counts(battle, 3) for battle in entry['battles'])
+                or not all(isinstance(battle, list) and len(battle) == 2
+                           and type(battle[0]) in _INTS and battle[0] > 0
+                           and _counts(battle[1], 3) for battle in entry['battles'])
                 or not _counts(entry.get('shown', []), 2)):
             raise ValueError('vehicle %s' % vehicle)
     return data
@@ -176,6 +181,22 @@ def load_history():
     return {'schema': HISTORY_SCHEMA, 'vehicles': {}}
 
 
+def _fit(history):
+    # load_history() puts a larger file aside: each vehicle keeps at most half as many battles as
+    # the longest history, the newest ones, until the text fits.
+    while True:
+        raw = json.dumps(history, separators=(',', ':')).encode('utf-8')
+        longest = max([len(entry['battles']) for entry in history['vehicles'].values()] or [0])
+        if len(raw) <= HISTORY_MAX_BYTES or not longest:
+            return raw
+        keep = longest // 2
+        for entry in history['vehicles'].values():
+            battles = entry['battles']
+            # del battles[:-0] would delete nothing.
+            del battles[:max(len(battles) - keep, 0)]
+        _warn('History trimmed to %d battles per vehicle' % keep)
+
+
 def save_history(history):
     """Writes beside the file and swaps then: a crash while writing leaves the old file whole."""
     path = _config_path('history.json')
@@ -185,7 +206,7 @@ def save_history(history):
         pass  # The folder usually exists already; open() reports real problems.
     try:
         with open(path + '.tmp', 'wb') as stream:
-            stream.write(json.dumps(history, separators=(',', ':')).encode('utf-8'))
+            stream.write(_fit(history))
             # On the disk before the old file goes: a power loss must not leave an empty one.
             stream.flush()
             os.fsync(stream.fileno())
