@@ -17,6 +17,8 @@ Update: Ersetz die alte `.wotmod` durch die neue. Soll er wieder weg? Lösch ein
 
 Schluss mit geratener Beladung: Der Mod zählt mit, wie viele Granaten jeder Sorte du pro Gefecht wirklich verschießt, und schlägt dir in der Garage eine Beladung vor, die passt.
 
+Zum Mod gibt es ein [kurzes Video auf YouTube](https://youtu.be/odd_MTyIZ60).
+
 **Im Gefecht** (Zufallsgefecht und Mapbox)
 
 - Zählt je Fahrzeug, wie viele Granaten jeder Sorte du verschießt und ob eine Sorte leer geworden ist
@@ -78,6 +80,8 @@ Update: swap the old `.wotmod` for the new one. Want it gone? Just delete the `.
 
 No more guessing your ammo: the mod counts how many shells of each type you really fire per battle and suggests a loadout in the garage that fits.
 
+There's a [short video on YouTube](https://youtu.be/odd_MTyIZ60) about the mod.
+
 **In battle** (Random Battles and Mapbox)
 
 - Counts per vehicle how many shells of each type you fire and whether a type ran out
@@ -138,6 +142,8 @@ The display speaks English or German, depending on your game's language. Font of
 ## Описание
 
 Хватит заряжаться наугад: мод считает, сколько снарядов каждого типа ты на самом деле тратишь за бой, и предлагает в ангаре загрузку, которая подходит.
+
+О моде есть [короткое видео на YouTube](https://youtu.be/odd_MTyIZ60).
 
 **В бою** (случайные бои и Mapbox)
 
